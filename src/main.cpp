@@ -13,6 +13,12 @@ int main() {
     }
 
     window.clear(sf::Color::Black);
+
+    sf::RectangleShape rectangle;
+    rectangle.setSize(sf::Vector2f(50,50));
+    rectangle.setPosition(400,300);
+
+    window.draw(rectangle);
     window.display();
   }
   return 0;
