@@ -17,6 +17,10 @@ int main() {
     sf::RectangleShape rectangle;
     rectangle.setSize(sf::Vector2f(50,50));
     rectangle.setPosition(400,300);
+    rectangle.setFillColor(sf::Color::Red);
+    rectangle.setOutlineColor(sf::Color::Black);
+    rectangle.setOutlineThickness(5);
+
 
     window.draw(rectangle);
     window.display();
