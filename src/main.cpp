@@ -19,6 +19,18 @@ int main() {
           window.close();
         }
     }
+    if(sf::Keyboard::isKeyPressed(sf::Keyboard::W)) {
+        rectangle.move(0,-5);
+    }
+    else if(sf::Keyboard::isKeyPressed(sf::Keyboard::S)) {
+         rectangle.move(0,5);
+    }
+    else if(sf::Keyboard::isKeyPressed(sf::Keyboard::A)) {
+         rectangle.move(-5,0);
+    }
+    else if(sf::Keyboard::isKeyPressed(sf::Keyboard::D)) {
+         rectangle.move(5,0);
+    }
 
     window.clear(sf::Color::Black);
 
