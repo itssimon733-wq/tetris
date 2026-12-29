@@ -12,24 +12,29 @@ int main() {
   rectangle.setOutlineColor(sf::Color::Cyan);
   rectangle.setOutlineThickness(2);
 
+  sf::Clock clock;
+
   while(window.isOpen()) {
     sf::Event event;
+    float deltaTime = clock.restart().asSeconds();
+    float speed = 200.0f;
+    float movement = speed * deltaTime;
     while(window.pollEvent(event)) {
         if(event.type == sf::Event::Closed) {
           window.close();
         }
     }
     if(sf::Keyboard::isKeyPressed(sf::Keyboard::W)) {
-        rectangle.move(0,-5);
+        rectangle.move(0,-movement);
     }
     else if(sf::Keyboard::isKeyPressed(sf::Keyboard::S)) {
-         rectangle.move(0,5);
+         rectangle.move(0,movement);
     }
     else if(sf::Keyboard::isKeyPressed(sf::Keyboard::A)) {
-         rectangle.move(-5,0);
+         rectangle.move(-movement,0);
     }
     else if(sf::Keyboard::isKeyPressed(sf::Keyboard::D)) {
-         rectangle.move(5,0);
+         rectangle.move(movement,0);
     }
 
     window.clear(sf::Color::Black);
