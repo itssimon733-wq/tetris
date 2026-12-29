@@ -15,26 +15,39 @@ int main() {
   sf::Clock clock;
   float speed = 200.0f;
 
+ 
+
   while(window.isOpen()) {
     sf::Event event;
     float deltaTime = clock.restart().asSeconds();
     float movement = speed * deltaTime;
+    
+    sf::Vector2f position = rectangle.getPosition();
+    
     while(window.pollEvent(event)) {
         if(event.type == sf::Event::Closed) {
           window.close();
         }
     }
     if(sf::Keyboard::isKeyPressed(sf::Keyboard::W)) {
-        rectangle.move(0,-movement);
+        if(position.y > 0) {
+          rectangle.move(0,-movement);
+        }
     }
     if(sf::Keyboard::isKeyPressed(sf::Keyboard::S)) {
-         rectangle.move(0,movement);
+        if(position.y < 550) {
+          rectangle.move(0,movement);
+        }
     }
     if(sf::Keyboard::isKeyPressed(sf::Keyboard::A)) {
-         rectangle.move(-movement,0);
+        if(position.x > 0) {
+          rectangle.move(-movement,0);
+        }
     }
     if(sf::Keyboard::isKeyPressed(sf::Keyboard::D)) {
+        if(position.x < 750) {
          rectangle.move(movement,0);
+        }
     }
 
     window.clear(sf::Color::Black);
