@@ -13,11 +13,11 @@ int main() {
   rectangle.setOutlineThickness(2);
 
   sf::Clock clock;
+  float speed = 200.0f;
 
   while(window.isOpen()) {
     sf::Event event;
     float deltaTime = clock.restart().asSeconds();
-    float speed = 200.0f;
     float movement = speed * deltaTime;
     while(window.pollEvent(event)) {
         if(event.type == sf::Event::Closed) {
@@ -27,13 +27,13 @@ int main() {
     if(sf::Keyboard::isKeyPressed(sf::Keyboard::W)) {
         rectangle.move(0,-movement);
     }
-    else if(sf::Keyboard::isKeyPressed(sf::Keyboard::S)) {
+    if(sf::Keyboard::isKeyPressed(sf::Keyboard::S)) {
          rectangle.move(0,movement);
     }
-    else if(sf::Keyboard::isKeyPressed(sf::Keyboard::A)) {
+    if(sf::Keyboard::isKeyPressed(sf::Keyboard::A)) {
          rectangle.move(-movement,0);
     }
-    else if(sf::Keyboard::isKeyPressed(sf::Keyboard::D)) {
+    if(sf::Keyboard::isKeyPressed(sf::Keyboard::D)) {
          rectangle.move(movement,0);
     }
 
