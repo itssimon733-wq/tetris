@@ -1,4 +1,5 @@
 #include <SFML/Graphics.hpp>
+#include <algorithm>
 int main() {
   sf::RenderWindow window{
     sf::VideoMode(800,600),
@@ -9,21 +10,18 @@ int main() {
   rectangle.setSize(sf::Vector2f(50,50));
   rectangle.setPosition(400,300);
   rectangle.setFillColor(sf::Color::Red);
-  rectangle.setOutlineColor(sf::Color::Cyan);
-  rectangle.setOutlineThickness(2);
 
   sf::Clock clock;
   float speed = 200.0f;
 
- 
 
   while(window.isOpen()) {
     sf::Event event;
     float deltaTime = clock.restart().asSeconds();
     float movement = speed * deltaTime;
-    
     sf::Vector2f position = rectangle.getPosition();
-    
+
+   
     while(window.pollEvent(event)) {
         if(event.type == sf::Event::Closed) {
           window.close();
@@ -49,6 +47,12 @@ int main() {
          rectangle.move(movement,0);
         }
     }
+
+    position = rectangle.getPosition();
+    position.x = std::clamp(position.x, 0.0f, 750.0f);
+    position.y = std::clamp(position.y, 0.0f, 550.0f);
+    rectangle.setPosition(position);
+    
 
     window.clear(sf::Color::Black);
 
