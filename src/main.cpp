@@ -1,5 +1,6 @@
 #include <SFML/Graphics.hpp>
 #include <algorithm>
+#include <cmath>
 int main() {
   sf::RenderWindow window{
     sf::VideoMode(800,600),
@@ -19,7 +20,7 @@ int main() {
     sf::Event event;
     float deltaTime = clock.restart().asSeconds();
     float movement = speed * deltaTime;
-    sf::Vector2f position = rectangle.getPosition();
+    sf::Vector2f direction(0.0f,0.0f);
 
    
     while(window.pollEvent(event)) {
@@ -28,27 +29,33 @@ int main() {
         }
     }
     if(sf::Keyboard::isKeyPressed(sf::Keyboard::W)) {
-        if(position.y > 0) {
-          rectangle.move(0,-movement);
-        }
+        direction.y -= 1;
     }
     if(sf::Keyboard::isKeyPressed(sf::Keyboard::S)) {
-        if(position.y < 550) {
-          rectangle.move(0,movement);
-        }
+        direction.y += 1;
     }
     if(sf::Keyboard::isKeyPressed(sf::Keyboard::A)) {
-        if(position.x > 0) {
-          rectangle.move(-movement,0);
-        }
+        direction.x -= 1;
     }
     if(sf::Keyboard::isKeyPressed(sf::Keyboard::D)) {
-        if(position.x < 750) {
-         rectangle.move(movement,0);
-        }
+        direction.x += 1;
     }
 
-    position = rectangle.getPosition();
+    //calculate magnitude
+    float magnitude = std::sqrt(
+        direction.x * direction.x + direction.y * direction.y
+    );
+
+    if(magnitude != 0) {
+      direction.x /= magnitude;
+      direction.y /= magnitude;
+      rectangle.move(
+          direction.x * movement,
+          direction.y * movement
+      );
+    }
+
+    sf::Vector2f position = rectangle.getPosition();    
     position.x = std::clamp(position.x, 0.0f, 750.0f);
     position.y = std::clamp(position.y, 0.0f, 550.0f);
     rectangle.setPosition(position);
