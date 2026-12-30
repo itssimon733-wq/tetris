@@ -15,7 +15,18 @@ int main() {
   sf::Clock clock;
   float speed = 200.0f;
 
+  const int cellSize = 25;
+  const int columns = 10;
+  const int rows = 20;
+  const int boardWidth = cellSize * columns;
+  const int boardHeight = cellSize * rows;
 
+  sf::RectangleShape board;
+  board.setSize(sf::Vector2f(boardWidth, boardHeight));
+  board.setPosition(275,50);
+  board.setFillColor(sf::Color::Black);
+  board.setOutlineColor(sf::Color::White);
+  board.setOutlineThickness(2);
   while(window.isOpen()) {
     sf::Event event;
     float deltaTime = clock.restart().asSeconds();
@@ -61,10 +72,10 @@ int main() {
     rectangle.setPosition(position);
     
 
-    window.clear(sf::Color::Black);
+    window.clear(sf::Color(30,30,30));
 
 
-    window.draw(rectangle);
+    window.draw(board);
     window.display();
   }
   return 0;
