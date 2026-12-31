@@ -74,8 +74,15 @@ int main() {
 
     window.clear(sf::Color(30,30,30));
 
+    sf::RectangleShape cell;
+    cell.setSize(sf::Vector2f(25,25));
+    cell.setPosition(275,50);
+    cell.setFillColor(sf::Color::Cyan);
 
-    window.draw(board);
+
+    window.draw(board);    
+    window.draw(cell);
+
     window.display();
   }
   return 0;
