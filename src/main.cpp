@@ -73,15 +73,20 @@ int main() {
     
 
     window.clear(sf::Color(30,30,30));
-
+    window.draw(board);
     sf::RectangleShape cell;
-    cell.setSize(sf::Vector2f(25,25));
-    cell.setPosition(275,50);
-    cell.setFillColor(sf::Color::Cyan);
+    cell.setSize(sf::Vector2f(cellSize,cellSize));
+    
+    for(int row = 0; row < rows; ++row) {
+      for(int column = 0; column < columns; ++column) {
+        cell.setPosition(275 + (column * cellSize),50 + (row * cellSize));
+        cell.setFillColor(sf::Color::Black);
+        cell.setOutlineColor(sf::Color::White);
+        cell.setOutlineThickness(-1);
+        window.draw(cell);
+      }
+    }
 
-
-    window.draw(board);    
-    window.draw(cell);
 
     window.display();
   }
