@@ -7,11 +7,6 @@ int main() {
       "Tetris"
   };
 
-  sf::RectangleShape rectangle;
-  rectangle.setSize(sf::Vector2f(50,50));
-  rectangle.setPosition(400,300);
-  rectangle.setFillColor(sf::Color::Red);
-
   sf::Clock clock;
   float speed = 200.0f;
 
@@ -27,6 +22,15 @@ int main() {
   board.setFillColor(sf::Color::Black);
   board.setOutlineColor(sf::Color::White);
   board.setOutlineThickness(2);
+
+  sf::RectangleShape rectangle;
+  rectangle.setSize(sf::Vector2f(cellSize,cellSize));
+  rectangle.setPosition(275,50);
+  rectangle.setFillColor(sf::Color::Red);
+
+  sf::RectangleShape cell;
+  cell.setSize(sf::Vector2f(cellSize,cellSize));
+  
   while(window.isOpen()) {
     sf::Event event;
     float deltaTime = clock.restart().asSeconds();
@@ -74,9 +78,7 @@ int main() {
 
     window.clear(sf::Color(30,30,30));
     window.draw(board);
-    sf::RectangleShape cell;
-    cell.setSize(sf::Vector2f(cellSize,cellSize));
-    
+   
     for(int row = 0; row < rows; ++row) {
       for(int column = 0; column < columns; ++column) {
         cell.setPosition(275 + (column * cellSize),50 + (row * cellSize));
@@ -87,6 +89,7 @@ int main() {
       }
     }
 
+    window.draw(rectangle);
 
     window.display();
   }
