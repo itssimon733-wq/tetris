@@ -27,10 +27,15 @@ int main() {
   rectangle.setSize(sf::Vector2f(cellSize,cellSize));
   rectangle.setPosition(275,50);
   rectangle.setFillColor(sf::Color::Red);
+  rectangle.setOutlineThickness(-2);
+  rectangle.setOutlineColor(sf::Color::Cyan);
 
   sf::RectangleShape cell;
   cell.setSize(sf::Vector2f(cellSize,cellSize));
   
+  int grid[rows][columns] = {};
+  grid[3][5] = 1;
+ 
   while(window.isOpen()) {
     sf::Event event;
     float deltaTime = clock.restart().asSeconds();
@@ -71,8 +76,8 @@ int main() {
     }
 
     sf::Vector2f position = rectangle.getPosition();    
-    position.x = std::clamp(position.x, 0.0f, 750.0f);
-    position.y = std::clamp(position.y, 0.0f, 550.0f);
+    position.x = std::clamp(position.x, 275.0f, 500.0f);
+    position.y = std::clamp(position.y, 50.0f, 525.0f);
     rectangle.setPosition(position);
     
 
@@ -85,6 +90,9 @@ int main() {
         cell.setFillColor(sf::Color::Black);
         cell.setOutlineColor(sf::Color::White);
         cell.setOutlineThickness(-1);
+        if(grid[row][column] == 1) {
+          cell.setFillColor(sf::Color::Green);
+        }
         window.draw(cell);
       }
     }
